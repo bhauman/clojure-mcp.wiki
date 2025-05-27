@@ -95,16 +95,6 @@ podman build (works for docker too):
 podman build -t clojure-mcp .
 ```
 
-podman run (mount your git repo project to /app/project):
-
-```
-podman run -d -p 8000:8000 \
-    --name clojure-mcp \
-    -e OPENAI_API_KEY=sk-..... \
-    -v /local/path/to/project:/app/project:rw,Z \
-    clojure-mcp
-```
-
 In your project directory make sure you have the :nrepl and :mcp aliases setup in deps.edn (BEFORE YOU RUN THE CONTAINER):
 
 ```clojure
