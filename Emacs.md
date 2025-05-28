@@ -7,7 +7,7 @@ Afterwards, you can continue configuring the other two moving parts on the emacs
 * [mcp.el](https://github.com/lizqwerscott/mcp.el): Emacs client for interfacing with MCP, supporting connections to MCP servers.
 * [gptel](https://github.com/karthink/gptel): A simple LLM client for Emacs
 
-## MCP server setup
+# MCP server setup
 
 ```elisp
 (setq mcp-hub-servers
@@ -25,7 +25,7 @@ After eval-ing the form you should be able to `M-x mcp-hub` and start/stop `clj-
 > [!TIP]
 > mcp.el creates a `*clj-prj events*` buffer that can help debugging issues.
 
-## Gptel 
+# Gptel 
 
 The `mcp.el` integration was added very recently and needs you to explicitly eval:
 
@@ -44,7 +44,7 @@ tools listed in `M-x gptel-tools` | a number in `M-x gptel-menu`
 ![gptel-tools-list](https://github.com/user-attachments/assets/809acaec-46d1-445d-84ae-4cd63af6aa16) | ![gptel-selected-tools](https://github.com/user-attachments/assets/1e889a5c-6bf8-40df-bdbd-cc1db1f0b50a)
 
 
-### FAQ
+# FAQ
 
 * Why does the LLM responds with "uses clojure_edit_replace_definition to rename ..."?
 
