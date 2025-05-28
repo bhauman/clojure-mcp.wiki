@@ -44,11 +44,11 @@ Run the `claude` command in your project directory to start Claude Code and run 
      • clojure-mcp: connected
 ```
 
-### 5. Optional: Configure Claude Code
+### 5. _Optional:_ Configure Claude Code
 
-Since Claude Code does not allow users to [disable the native tools directly](https://github.com/anthropics/claude-code/issues/1380), the following prompt can be used to encourage Claude use the Clojure MCP server as intended:
+Since Claude Code does not allow users to [disable the native tools directly](https://github.com/anthropics/claude-code/issues/1380), the following prompt is a starting point to encourage Claude to use the Clojure MCP server as intended:
 
-`~/.claude/CLAUDE.md` (user configuration)
+**`~/.claude/CLAUDE.md` (user configuration)**
 ```
 ## Clojure MCP
 
@@ -67,7 +67,7 @@ Claude is being used for Clojure projects with the Clojure MCP, which replaces t
 
 We can also set permissions to prevent Claude Code from using most of its built-in tools. This doesn't seem to disable the native tools completely, but it will at least prevent additional tools from being used:
 
-`/your/project/dir/.claude/settings.local.json` (local project configuration)
+**`/your/project/dir/.claude/settings.local.json` (local project configuration)**
 ```json
 {
   "permissions": {
