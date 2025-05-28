@@ -1,6 +1,12 @@
 # openwebui
+Create a directory:
 
-Containerfile:
+```
+mkdir clojure-mcp-container
+cd clojure-mcp-container
+```
+
+Create a file: **Containerfile**
 
 ```
 FROM python:3.11-slim 
@@ -59,7 +65,7 @@ EXPOSE 8000
 CMD ["/app/clojure-mcp-server.sh"]
 ```
 
-clojure-mcp-server.sh:
+Create a file: **clojure-mcp-server.sh**
 
 ```
 #!/usr/bin/env bash
@@ -76,7 +82,7 @@ sleep 10
 uvx mcpo --host 0.0.0.0 --port 8000 --config /app/mcpo-config.json 1>> /app/mcpo.out 2>> /app/mcpo.err
 ```
 
-mcpo-config.json:
+Create a file: **mcpo-config.json**
 
 ```
 {
@@ -89,13 +95,13 @@ mcpo-config.json:
 }
 ```
 
-podman build (works for docker too):
+Run the podman build (works for docker too):
 
 ```
 podman build -t clojure-mcp .
 ```
 
-In your project directory make sure you have the :nrepl and :mcp aliases setup in deps.edn (BEFORE YOU RUN THE CONTAINER):
+In your local project directory make sure you have the :nrepl and :mcp aliases setup in deps.edn (BEFORE YOU RUN THE CONTAINER):
 
 ```clojure
 {:paths   ["src"]
@@ -116,7 +122,7 @@ In your project directory make sure you have the :nrepl and :mcp aliases setup i
 
 podman run (also works for docker):
 
-Change the /local/path/to/project here to the correct path to your clojure project (best if it's a git repo!).
+Change the /local/path/to/project here to the correct path to your local clojure project.  If you want agent support set an API key here in the environment (-e). This project should be a git repo, clojure-mcp can and will edit files in the project at any time.
 
 ```
 podman run -d -p 8000:8000 \
@@ -126,5 +132,11 @@ podman run -d -p 8000:8000 \
     clojure-mcp
 ```
 
-Once the mcpo clojure-mcp container is running you can point openwebui tools at: `http://localhost:8000/clojure-mcp`
+Once the mcpo clojure-mcp container is running you can point openwebui tools at:
+
+`http://localhost:8000/clojure-mcp/openapi.json`
+
+Or load the mcpo api docs in your browser:
+
+[http://localhost:8000/clojure-mcp/docs](http://localhost:8000/clojure-mcp/docs)
 
