@@ -35,7 +35,7 @@ To use the Clojure MCP server, you need to start an nREPL for your project. If y
 
 ### 4. Start Claude Code
 
-Run the `claude` command to start Claude Code and it will start the Clojure MCP server as a subprocess. Since it may take some time to start the MCP server and connect to your nREPL, you can check the status with the `/mcp` command:
+Run the `claude` command in your project directory to start Claude Code and run the Clojure MCP server as a subprocess. Since it may take some time to start the MCP server and connect to your nREPL, you can check the status with the `/mcp` command:
 
 ```
 > /mcp
