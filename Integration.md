@@ -1,0 +1,3 @@
+- [Claude Desktop](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#-installation)
+- [Claude Code](https://github.com/bhauman/clojure-mcp/wiki/Claude-Code)
+- [openwebui](https://github.com/bhauman/clojure-mcp/wiki/openwebui)
