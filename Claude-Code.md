@@ -35,11 +35,56 @@ To use the Clojure MCP server, you need to start an nREPL for your project. If y
 
 ### 4. Start Claude Code
 
-Run the `claude` command in your project directory to start Claude Code and run the Clojure MCP server as a subprocess. Since it may take some time to start the MCP server and connect to your nREPL, you can check the status with the `/mcp` command:
+Run the `claude` command in your project directory to start Claude Code and run the Clojure MCP server as a subprocess. Since it may take some time to start the MCP server and connect to the project's nREPL, you can check the status with the `/mcp` command:
 
 ```
 > /mcp
   ⎿  MCP Server Status
 
      • clojure-mcp: connected
+```
+
+### 5. Optional: Configure Claude Code
+
+Since Claude Code does not allow users to [disable the native tools directly](https://github.com/anthropics/claude-code/issues/1380), the following prompt can be used to encourage Claude use the Clojure MCP server as intended:
+
+`~/.claude/CLAUDE.md` (user configuration)
+```
+## Clojure MCP
+
+Claude is being used for Clojure projects with the Clojure MCP, which replaces the built in Claude Code tools. If `clojure-mcp` is available, Claude should ONLY use the tools provided by Clojure MCP:
+
+- Instead of the `Grep` tool, use `mcp__clojure-mcp__fs_grep`.
+- Instead of the `Bash` tool, use `mcp__clojure-mcp__bash`.
+- Instead of the `Read` tool, use `mcp__clojure-mcp__read_file`.
+- Instead of the `Edit` tool, use `mcp__clojure-mcp__clojure_edit`.
+- Instead of the `Agent` tool, use `mcp__clojure-mcp__dispatch_agent`.
+- When thinking, use the `mcp__clojure-mcp__think` tool.
+- When editing a Clojure file, use the `mcp__clojure-mcp__clojure_edit` tool.
+- When editing a non-Clojure file, use the `mcp__clojure-mcp__file_edit` tool.
+- To evaluate Clojure code, use `mcp__clojure-mcp__clojure_eval`.
+```
+
+We can also set permissions to prevent Claude Code from using most of its built-in tools. This doesn't seem to disable the native tools completely, but it will at least prevent additional tools from being used:
+
+`/your/project/dir/.claude/settings.local.json` (local project configuration)
+```json
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Agent",
+      "Bash",
+      "Glob",
+      "Grep",
+      "LS",
+      "Read",
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "NotebookRead",
+      "WebFetch"
+    ]
+  }
+}
 ```
