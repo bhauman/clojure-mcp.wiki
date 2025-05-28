@@ -23,7 +23,7 @@ git cherry-pick fbdcc73
 
 ### 2. Add the MCP Server to Claude Code
 
-The following command tells `claude` to start the Clojure MCP server and connect to the nREPL that was started in the current directory. Change `/path/to/clojure-mcp` to the directory where you cloned `clojure-mcp` in the previous step. 
+The following command registers the Clojure MCP server with `claude` so it will connect to the nREPL in the current project. Change `/path/to/clojure-mcp` to the directory where you cloned `clojure-mcp` in the previous step. 
 
 ```shell
 claude mcp add clojure-mcp -- /bin/sh -c 'PORT=$(cat .nrepl-port); cd /path/to/clojure-mcp && clojure -X:mcp :port $PORT'
