@@ -52,7 +52,7 @@ Since Claude Code does not allow users to [disable the native tools directly](ht
 ```
 ## Clojure MCP
 
-Claude is being used for Clojure projects with the Clojure MCP, which replaces the built in Claude Code tools. If `clojure-mcp` is available, Claude should ONLY use the tools provided by Clojure MCP:
+Claude is being used for Clojure projects with the Clojure MCP server, which replaces the built in Claude Code tools. If `clojure-mcp` is available, Claude should ONLY use the tools provided by Clojure MCP server:
 
 - Instead of the `Grep` tool, use `mcp__clojure-mcp__fs_grep`.
 - Instead of the `Bash` tool, use `mcp__clojure-mcp__bash`.
