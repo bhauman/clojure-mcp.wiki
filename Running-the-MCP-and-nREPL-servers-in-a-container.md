@@ -39,5 +39,5 @@ docker-compose down
 
 Then to run the MCP server inside the same container, your can run:
 ```bash
-docker-compose exec nrepl clj -X:mcp
+docker-compose exec nrepl clojure -X:mcp
 ```
