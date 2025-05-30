@@ -110,18 +110,19 @@ In your local project directory make sure you have the :nrepl and :mcp aliases s
 
 ```clojure
 {:paths   ["src"]
- :deps    {}
- :aliases {:mcp   {:extra-deps {ch.qos.logback/logback-classic {:mvn/version "1.4.14"}
-                                com.bhauman/clojure-mcp        {:git/url "https://github.com/bhauman/clojure-mcp.git"
-                                                                :git/sha "ba8549078d2946b246ab07091c330e22c8866a2a"}}
-                   :exec-fn    clojure-mcp.main/start-mcp-server
+ :deps    {com.bhauman/clojure-mcp        {:git/url "https://github.com/bhauman/clojure-mcp.git"
+                                           :git/sha "83627e7095f0ebab3d5503a5b2ee94aa6953cb0d"}
+           ch.qos.logback/logback-classic {:mvn/version "1.4.14"}}
+
+ :aliases {:mcp   {:exec-fn    clojure-mcp.main/start-mcp-server
                    :exec-args  {:port 7888}}
 
            :nrepl {:extra-paths ["test"]
-                   :extra-deps  {nrepl/nrepl                    {:mvn/version "1.3.1"}
-                                 ch.qos.logback/logback-classic {:mvn/version "1.4.14"}}
+                   :extra-deps  {nrepl/nrepl       {:mvn/version "1.3.1"}
+                                 cider/cider-nrepl {:mvn/version "0.56.0"}}
                    :jvm-opts    ["-Djdk.attach.allowAttachSelf"]
-                   :main-opts   ["-m" "nrepl.cmdline" "--port" "7888"]}}}
+                   :main-opts   ["-m" "nrepl.cmdline" "--port" "7888" "--bind" "0.0.0.0"
+                                 "--middleware" "[cider.nrepl/cider-middleware]"]}}}
 
 ```
 
