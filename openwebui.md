@@ -53,14 +53,19 @@ RUN chmod +x posix-install.sh
 RUN ./posix-install.sh --prefix /app/clojure
 RUN rm ./posix-install.sh
 
+# add clojure to the path
+RUN echo "export PATH=${PATH}:/app/clojure/bin" >> /root/.bashrc
+
 RUN mkdir /app/project
 
 WORKDIR /app/project
 
 # mount your project to /app/project
 
-# expose port 8000
+# expose mcpo port
 EXPOSE 8000
+# expose nrepl port
+EXPOSE 7888
 
 CMD ["/app/clojure-mcp-server.sh"]
 ```
