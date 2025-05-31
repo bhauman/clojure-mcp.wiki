@@ -44,30 +44,11 @@ Run the `claude` command in your project directory to start Claude Code and run 
      • clojure-mcp: connected
 ```
 
-### 5. _Optional:_ Configure Claude Code
+### 5. Configure Claude Code
 
-Since Claude Code does not allow users to [disable the native tools directly](https://github.com/anthropics/claude-code/issues/1380), the following prompt is a starting point to encourage Claude to use the Clojure MCP server as intended:
+It's recommended to disable Claude Code's built-in tools when using the Clojure MCP server. This is possible using a project config: (https://github.com/anthropics/claude-code/issues/1380):
 
-**`~/.claude/CLAUDE.md` (user configuration)**
-```
-## Clojure MCP
-
-Claude is being used for Clojure projects with the Clojure MCP server, which replaces the built in Claude Code tools. If `clojure-mcp` is available, Claude should ONLY use the tools provided by Clojure MCP server:
-
-- Instead of the `Grep` tool, use `mcp__clojure-mcp__fs_grep`.
-- Instead of the `Bash` tool, use `mcp__clojure-mcp__bash`.
-- Instead of the `Read` tool, use `mcp__clojure-mcp__read_file`.
-- Instead of the `Edit` tool, use `mcp__clojure-mcp__clojure_edit`.
-- Instead of the `Agent` tool, use `mcp__clojure-mcp__dispatch_agent`.
-- When thinking, use the `mcp__clojure-mcp__think` tool.
-- When editing a Clojure file, use the `mcp__clojure-mcp__clojure_edit` tool.
-- When editing a non-Clojure file, use the `mcp__clojure-mcp__file_edit` tool.
-- To evaluate Clojure code, use `mcp__clojure-mcp__clojure_eval`.
-```
-
-We can also set permissions to prevent Claude Code from using most of its built-in tools. This doesn't seem to disable the native tools completely, but it will at least prevent additional tools from being used:
-
-**`/your/project/dir/.claude/settings.local.json` (local project configuration)**
+**`/your/project/dir/.claude/settings.json` (project configuration)**
 ```json
 {
   "permissions": {
@@ -75,15 +56,19 @@ We can also set permissions to prevent Claude Code from using most of its built-
     "deny": [
       "Agent",
       "Bash",
+      "Edit",
       "Glob",
       "Grep",
       "LS",
-      "Read",
-      "Edit",
-      "Write",
+      "MultiEdit",
       "NotebookEdit",
       "NotebookRead",
-      "WebFetch"
+      "Read",
+      "TodoRead",
+      "TodoWrite",
+      "WebFetch",
+      "WebSearch",
+      "Write"
     ]
   }
 }
