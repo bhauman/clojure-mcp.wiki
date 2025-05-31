@@ -57,7 +57,7 @@ It's recommended to disable Claude Code's built-in tools when using the Clojure 
 
 Make sure your project's nREPL server is running before moving to the next step. You should have an nREPL configuration set up after [step 2 in the README](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#step-2-configure-your-target-project).
 
-### 5. Start Claude Code
+### 6. Start Claude Code
 
 Run the `claude` command in your project directory to start Claude Code and run the Clojure MCP server as a subprocess. Since it may take some time to start the MCP server and connect to the project's nREPL, you can check the status with the `/mcp` command:
 
