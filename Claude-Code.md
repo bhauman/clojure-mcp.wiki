@@ -33,18 +33,7 @@ claude mcp add clojure-mcp -- /bin/sh -c 'PORT=$(cat .nrepl-port); cd /path/to/c
 
 To use the Clojure MCP server, you need to start an nREPL for your project. If you don't already have a way to start an nREPL, there is [an example `:nrepl` alias in the README](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#step-2-configure-your-target-project). Make sure the nREPL server is running before moving to the next step.
 
-### 4. Start Claude Code
-
-Run the `claude` command in your project directory to start Claude Code and run the Clojure MCP server as a subprocess. Since it may take some time to start the MCP server and connect to the project's nREPL, you can check the status with the `/mcp` command:
-
-```
-> /mcp
-  ⎿  MCP Server Status
-
-     • clojure-mcp: connected
-```
-
-### 5. Configure Claude Code
+### 4. Configure Claude Code
 
 It's recommended to disable Claude Code's built-in tools when using the Clojure MCP server. This is possible using a project config:
 
@@ -73,4 +62,15 @@ It's recommended to disable Claude Code's built-in tools when using the Clojure 
     ]
   }
 }
+```
+
+### 5. Start Claude Code
+
+Run the `claude` command in your project directory to start Claude Code and run the Clojure MCP server as a subprocess. Since it may take some time to start the MCP server and connect to the project's nREPL, you can check the status with the `/mcp` command:
+
+```
+> /mcp
+  ⎿  MCP Server Status
+
+     • clojure-mcp: connected
 ```
