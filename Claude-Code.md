@@ -46,7 +46,7 @@ Run the `claude` command in your project directory to start Claude Code and run 
 
 ### 5. Configure Claude Code
 
-It's recommended to disable Claude Code's built-in tools when using the Clojure MCP server. This is possible using a project config: (https://github.com/anthropics/claude-code/issues/1380):
+It's recommended to disable Claude Code's built-in tools when using the Clojure MCP server. This is possible using a project config:
 
 **`/your/project/dir/.claude/settings.json` (project configuration)**
 ```json
