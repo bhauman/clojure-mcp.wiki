@@ -67,3 +67,5 @@ Run the `claude` command in your project directory to start Claude Code and run 
 
      • clojure-mcp: connected
 ```
+
+Once you see it's connected, you're ready to use Claude Code with the Clojure MCP server.
