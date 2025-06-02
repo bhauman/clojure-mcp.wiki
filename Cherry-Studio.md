@@ -110,19 +110,19 @@ In your clojure project, make sure you have the :nrepl and :mcp-sse aliases (BEF
  :aliases {:mcp-sse {:extra-deps {;; optional
                                   ;; org.slf4j/slf4j-nop {:mvn/version "2.0.16"}
                                   jakarta.servlet/jakarta.servlet-api {:mvn/version "6.1.0"}
-                                  org.eclipse.jetty/jetty-server {:mvn/version "11.0.20"}
-                                  org.eclipse.jetty/jetty-servlet {:mvn/version "11.0.20"}}
-                      :exec-fn clojure-mcp.sse-main/start-sse-mcp-server
-                      :exec-args {:port 7888 ;; the nrepl port to connect to
+                                  org.eclipse.jetty/jetty-server      {:mvn/version "11.0.20"}
+                                  org.eclipse.jetty/jetty-servlet     {:mvn/version "11.0.20"}}
+                     :exec-fn    clojure-mcp.sse-main/start-sse-mcp-server
+                     :exec-args  {:port         7888 ;; the nrepl port to connect to
                                   ;; specify the :mcp-sse-port to listen on
                                   :mcp-sse-port 8078}
 
-           :nrepl     {:extra-paths ["test"]
-                       :extra-deps  {nrepl/nrepl       {:mvn/version "1.3.1"}
-                                     cider/cider-nrepl {:mvn/version "0.56.0"}}
-                       :jvm-opts    ["-Djdk.attach.allowAttachSelf"]
-                       :main-opts   ["-m" "nrepl.cmdline" "--port" "7888" "--bind" "0.0.0.0"
-                                     "--middleware" "[cider.nrepl/cider-middleware]"]}}}
+                     :nrepl      {:extra-paths ["test"]
+                                  :extra-deps  {nrepl/nrepl       {:mvn/version "1.3.1"}
+                                                cider/cider-nrepl {:mvn/version "0.56.0"}}
+                                  :jvm-opts    ["-Djdk.attach.allowAttachSelf"]
+                                  :main-opts   ["-m" "nrepl.cmdline" "--port" "7888" "--bind" "0.0.0.0"
+                                                "--middleware" "[cider.nrepl/cider-middleware]"]}}}}
 ```
 
 Build the container:
