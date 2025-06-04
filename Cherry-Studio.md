@@ -106,7 +106,8 @@ In your clojure project, make sure you have the :nrepl and :mcp-sse aliases (BEF
 
 ```
 {:paths   ["src" "resources"]
- :deps    {}
+ :deps    {com.bhauman/clojure-mcp        {:git/url "https://github.com/bhauman/clojure-mcp.git"
+                                           :git/sha "6733ca8fb2e373e316a743186f79e7ec81c39609"}}
  :aliases {:mcp-sse {:extra-deps {;; optional
                                   ;; org.slf4j/slf4j-nop {:mvn/version "2.0.16"}
                                   jakarta.servlet/jakarta.servlet-api {:mvn/version "6.1.0"}
