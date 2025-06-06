@@ -21,9 +21,9 @@ RUN mkdir /app
 
 WORKDIR /app
 
-COPY ansible-mcp-server.sh .
+COPY clojure-mcp-server.sh .
 
-RUN chmod 0750 ansible-mcp-server.sh
+RUN chmod 0750 clojure-mcp-server.sh
 
 RUN apt-get update
 RUN apt-get upgrade -y
