@@ -21,9 +21,9 @@ RUN mkdir /app
 
 WORKDIR /app
 
-COPY clojure-mcp-server.sh .
+COPY ansible-mcp-server.sh .
 
-RUN chmod 0750 clojure-mcp-server.sh
+RUN chmod 0750 ansible-mcp-server.sh
 
 RUN apt-get update
 RUN apt-get upgrade -y
@@ -37,6 +37,17 @@ RUN apt-get install -y --no-install-recommends \
 
 # install uv
 RUN pip install uv
+
+# don't hardlink (container is bind mounted) 
+ENV UV_LINK_MODE=copy
+
+ENV VIRTUAL_ENV=/app/.venv
+
+# ansible 2.16 is LTS and required for EL8 and older debian based distros
+# python 3.6 is 3 years past EOL and newer ansible versions dropped support
+RUN uv venv $VIRTUAL_ENV && uv pip install 'ansible-core<2.17' && \
+       uv pip install ansible-runner && \
+       uv pip install ansible-lint
 
 # install node.js and npm via nodesource
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
@@ -55,6 +66,13 @@ RUN apt-get update && apt-get install -y yarn
 ENV JAVA_HOME=/opt/java/openjdk
 COPY --from=JAVA $JAVA_HOME $JAVA_HOME
 
+# install babashka
+ENV BABASHKA_HOME=/opt/babashka
+RUN curl -fsSL -o bb-install 'https://raw.githubusercontent.com/babashka/babashka/master/install'
+RUN chmod +x bb-install
+RUN ./bb-install --dir $BABASHKA_HOME --download-dir /tmp --static
+RUN chown -R root:root $BABASHKA_HOME
+
 # install clojure
 ENV CLOJURE_HOME=/opt/clojure
 RUN curl -L -O https://github.com/clojure/brew-install/releases/latest/download/posix-install.sh
@@ -62,8 +80,8 @@ RUN chmod +x posix-install.sh
 RUN ./posix-install.sh --prefix $CLOJURE_HOME
 RUN rm ./posix-install.sh
 
-# add java and clojure to the path
-ENV PATH="${JAVA_HOME}/bin:${CLOJURE_HOME}/bin:${PATH}"
+# add various tools to the path
+ENV PATH="${JAVA_HOME}/bin:${CLOJURE_HOME}/bin:${BABASHKA_HOME}:${VIRTUAL_ENV}/bin:${PATH}"
 
 RUN mkdir -p /app/project
 
@@ -71,32 +89,21 @@ RUN mkdir -p /app/project
 WORKDIR /app/project
 
 # expose https sse port
-EXPOSE 8078
+EXPOSE 8079
 
 # expose nrepl port
-EXPOSE 7888
+EXPOSE 7889
+
+# expose portal port
+EXPOSE 3600
 
 # clear package cache
 RUN apt-get autoremove -y
 RUN apt-get autoclean -y
-RUN apt clean -y
+RUN apt-get clean -y
 RUN rm -rf /var/lib/apt/lists/*
 
-CMD ["/app/clojure-mcp-server.sh"]
-```
-
-create a file: **clojure-mcp-server.sh**
-
-```
-#!/usr/bin/env bash
-
-cd /app/project
-
-clojure -M:nrepl >> /app/nrepl.out 2>&1 &
-
-sleep 10
-
-clojure -X:mcp-sse >> /app/mcp-sse.out 2>&1
+CMD ["/app/ansible-mcp-server.sh"]
 
 ```
 
