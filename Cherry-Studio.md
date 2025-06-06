@@ -45,9 +45,7 @@ ENV VIRTUAL_ENV=/app/.venv
 
 # ansible 2.16 is LTS and required for EL8 and older debian based distros
 # python 3.6 is 3 years past EOL and newer ansible versions dropped support
-RUN uv venv $VIRTUAL_ENV && uv pip install 'ansible-core<2.17' && \
-       uv pip install ansible-runner && \
-       uv pip install ansible-lint
+RUN uv venv $VIRTUAL_ENV
 
 # install node.js and npm via nodesource
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
