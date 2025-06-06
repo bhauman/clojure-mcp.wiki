@@ -12,9 +12,7 @@ FROM clojure:temurin-21-tools-deps
 
 WORKDIR /app
 
-EXPOSE 7888
-
-CMD ["clojure", "-M:nrepl"]
+CMD ["clojure", "-M:test:nrepl"]
 ```
 
 You want to mount your project folder to the container's filesystem. They will both point to the same files which can be edited both from inside and outside the container. Also, you want to be able to connect the nREPL from outside the container, so the nREPL port is exposed outside the container.
@@ -37,7 +35,19 @@ docker-compose up     # '-d' option for 'detached' will run in the background
 docker-compose down
 ```
 
-Then to run the MCP server inside the same container, your can run:
+Then to run the MCP server inside the same container, you can run:
 ```bash
-docker-compose exec nrepl clojure -X:mcp
+docker-compose exec -T nrepl clojure -T:mcp
 ```
+
+To configure the MCP server with Claude Desktop, add the command to the configuration:
+
+```json
+{
+  "mcpServers": {
+    "clojure-mcp": {
+      "command": "/bin/sh",
+      "args": ["-c", "cd $project-dir; docker-compose exec -T nrepl clojure -T:mcp"]
+    }
+  }
+}
