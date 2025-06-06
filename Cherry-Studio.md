@@ -157,7 +157,7 @@ You should probably use a git repo as the base of your project, clojure-mcp can 
 
 ```
 podman run -d --replace --name clojure-mcp \
-    -p 7888:7888 -p 8078:8078 \
+    -p 3600:3600 -p 7888:7888 -p 8078:8078 \
     -e OPENAI_API_KEY=sk-..... \
     -v /path/to/project:/app/project:rw,Z \
     localhost/clojure-mcp-server:latest
