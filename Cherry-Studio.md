@@ -103,8 +103,18 @@ RUN apt-get autoclean -y
 RUN apt-get clean -y
 RUN rm -rf /var/lib/apt/lists/*
 
-CMD ["/app/ansible-mcp-server.sh"]
+CMD ["/app/clojure-mcp-server.sh"]
 
+```
+
+Create a file **clojure-mcp-server.sh**
+
+```
+#!/usr/bin/env bash                                                                                                                          
+cd /app/project                                                                                                                              
+clojure -M:nrepl >> /app/nrepl.out 2>&1 &                                                                                                    
+sleep 10
+clojure -X:mcp-sse >> /app/mcp-sse.out 2>&1
 ```
 
 In your clojure project, make sure you have the :nrepl and :mcp-sse aliases (BEFORE YOU RUN THE CONTAINER):
