@@ -24,7 +24,7 @@ Create / edit `~/.opencode.json` and add `clojure-mcp` configuration there.
   },
   "lsp": {
     "clojure": {
-      "enabled": false,
+      "disabled": true,
       "command": "clojure-lsp",
       "args": null,
       "options": null
