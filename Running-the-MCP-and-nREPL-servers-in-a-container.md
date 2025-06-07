@@ -2,7 +2,7 @@
 
 The AI can be pretty unpredictable about what it does via the MCP tools, and that's why many AI assistants would ask for a user confirmation before using tools with [potentially harmful side effects](https://en.wikipedia.org/wiki/Halt_and_Catch_Fire_(computing)). If you don't want to always review the commands or if you simply want a better safety by default, it is wise to limit those side effects more or less to only the intended cases, and that's why running the MCP server and the nREPL in an isolated environment makes sense.
 
-# Straightforward  Sandboxing with Docker
+# Sandboxing with Docker
 
 ClojureMCP is designed so that you only need to sandbox the nREPL process.
 
