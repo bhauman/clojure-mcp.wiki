@@ -11,7 +11,7 @@ Create / edit `~/.opencode.json` and add `clojure-mcp` configuration there.
   "data": {},
   "mcpServers": {
     "clojure-mcp": {
-      "command": "npx",
+      "command": "/bin/sh",
       "env": [],
       "args": [
         "-c",
