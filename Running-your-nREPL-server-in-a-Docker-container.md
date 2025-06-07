@@ -22,39 +22,39 @@ For any Clojure project you wish to use this setup with, ensure its deps.edn fil
 **Example deps.edn:**
 
 ```clojure
-{:paths \["src"\]
+{:paths ["src"]
  :aliases
  {:nrepl/server
   {:extra-deps {nrepl/nrepl {:mvn/version "1.1.1"}
                 cider/cider-nrepl {:mvn/version "0.49.1"}}
    :extra-paths ["test"]
-   :main-opts \["-m" "nrepl.cmdline"
+   :main-opts ["-m" "nrepl.cmdline"
                ;; CIDER middleware is recommended for a better experience
                ;; with many development tools.
-               "--middleware" "\[cider.nrepl/cider-middleware\]"
+               "--middleware" "[cider.nrepl/cider-middleware]"
                "--port" "7888"
                ;; This bind address is required for Docker
-               "--bind" "0.0.0.0"\]}}}
+               "--bind" "0.0.0.0"]}}}
 ```
 
 Please pay attention to the `--bind` `0.0.0.0` as this is very
 IMPORTANT for this to work.
 
-## **2\. The Generic Dockerfile**
+## **2. The Generic Dockerfile**
 
 Create a file named Dockerfile (with no extension) in a dedicated directory. This file defines our generic Clojure environment. You only need this one file to build the image.
 
 **Dockerfile Contents:**
 ```docker
-\# Use the official Clojure tools-deps image
+# Use the official Clojure tools-deps image
 FROM clojure:temurin-21-tools-deps
 
-\# The command to run when the container starts.
-\# It will be executed in the working directory provided by the \`docker run \-w\` flag.
-CMD \["clojure", "-M:nrepl/server"\]
+# The command to run when the container starts.
+# It will be executed in the working directory provided by the `docker run -w` flag.
+CMD ["clojure", "-M:nrepl"]
 ```
 
-## **3\. Building and Running**
+## **3. Building and Running**
 
 Follow these two steps to get your nREPL server running.
 
@@ -63,7 +63,7 @@ Follow these two steps to get your nREPL server running.
 Navigate to the directory where you saved your Dockerfile and run the build command. You only need to do this once to create the reusable image.
 
 ```bash
-docker build \-t clojuremcp-repl .
+docker build -t clojuremcp-repl .
 ```
 
 *We've tagged (-t) the image as clojuremcp-repl for clarity.*
@@ -73,7 +73,7 @@ docker build \-t clojuremcp-repl .
 Now, `cd` into any of your Clojure projects (that has the required deps.edn setup) and run the following command:
 
 ```bash
-docker run \--rm \-it \-p 7888:7888 \-v "$PWD:$PWD" \-w "$PWD" clojuremcp-repl
+docker run --rm -it -p 7888:7888 -v "$PWD:$PWD" -w "$PWD" clojuremcp-repl
 ```
 
 > TIP: You can make this a bash script
@@ -82,7 +82,7 @@ Your nREPL server is now running. From your host machine, you can connect **Cloj
 
 ## **Advanced: Mounting Additional Directories**
 
-You can easily make other host directories available inside your container by adding more \-v (or \--volume) flags to the docker run command. This is useful for linking projects or caching dependencies.
+You can easily make other host directories available inside your container by adding more -v (or --volume) flags to the docker run command. This is useful for linking projects or caching dependencies.
 
 **Example 1: Linking Another Clojure Project**
 
@@ -90,19 +90,19 @@ Imagine your local file structure has two related projects:
 
 ```
 /path/to/your/
-├── current-project/   \<-- You are here ($PWD)
-└── other-clj-project/ \<-- You want to access this
+├── current-project/   <-- You are here ($PWD)
+└── other-clj-project/ <-- You want to access this
 ```
 
 You can mount other-clj-project into a specific path inside the container, like /other-clj-project. Note that the relative path ../ is resolved on your host machine.
 
 ```
-\# Using backslashes for readability
-docker run \--rm \-it \\
-  \-p 7888:7888 \\
-  \-v "$PWD:$PWD" \\
-  \-w "$PWD" \\
-  \-v "$PWD/../other-clj-project:$PWD/../other-clj-project" \\
+# Using backslashes for readability
+docker run --rm -it \
+  -p 7888:7888 \
+  -v "$PWD:$PWD" \
+  -w "$PWD" \
+  -v "$PWD/../other-clj-project:$PWD/../other-clj-project" \
   clojuremcp-repl
 ```
 
@@ -110,18 +110,18 @@ Now, from within the REPL, you can access files from the second project at the p
 
 **Example 2: Caching Dependencies (Recommended)**
 
-To avoid re-downloading project dependencies every time you start the container, you can mount your local Maven cache (\~/.m2) into it.
+To avoid re-downloading project dependencies every time you start the container, you can mount your local Maven cache (~/.m2) into it.
 
 ```
 \# Using backslashes for readability
-docker run \--rm \-it \\
-  \-p 7888:7888 \\
-  \-v "$PWD:$PWD" \\
-  \-w "$PWD" \\
-  \-v \~/.m2:/~/.m2 \\
+docker run --rm -it \
+  -p 7888:7888 \
+  -v "$PWD:$PWD" \
+  -w "$PWD" \
+  -v "~/.m2:~/.m2" \
   clojuremcp-repl
 ```
-*This command mirrors your host's \~/.m2 directory inside the container, which is where the default user looks for the cache.*
+*This command mirrors your host's ~/.m2 directory inside the container, which is where the default user looks for the cache.*
 
 You can combine these flags to mount as many directories as you need for your workflow.
 
