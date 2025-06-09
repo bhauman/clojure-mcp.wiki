@@ -45,8 +45,6 @@ It's recommended to disable Claude Code's built-in tools when using the Clojure 
       "Task",
       "TodoRead",
       "TodoWrite",
-      "WebFetch",
-      "WebSearch",
       "Write"
     ]
   }
