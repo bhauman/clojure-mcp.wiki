@@ -24,7 +24,7 @@ For any Clojure project you wish to use this setup with, ensure its deps.edn fil
 ```clojure
 {:paths ["src"]
  :aliases
- {:nrepl/server
+ {:nrepl
   {:extra-deps {nrepl/nrepl {:mvn/version "1.1.1"}
                 cider/cider-nrepl {:mvn/version "0.49.1"}}
    :extra-paths ["test"]
