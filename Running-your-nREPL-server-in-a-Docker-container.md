@@ -118,7 +118,7 @@ docker run --rm -it \
   -p 7888:7888 \
   -v "$PWD:$PWD" \
   -w "$PWD" \
-  -v "~/.m2:~/.m2" \
+  -v "$HOME/.m2:/root/.m2" \
   clojuremcp-repl
 ```
 *This command mirrors your host's ~/.m2 directory inside the container, which is where the default user looks for the cache.*
