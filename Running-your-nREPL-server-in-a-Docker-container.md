@@ -15,6 +15,8 @@ option for you.
 
 The objective is to create a **generic, reusable Docker image** for Clojure development. This guide will help you build a container that can be launched from any Clojure project directory. The container runs a properly configured nREPL server, allowing you to connect from development tools like **ClojureMCP**, VS Code (with Calva), or Emacs (with CIDER) for seamless interactive development.
 
+> It's very important to remember that the ClojureMCP process and the nREPL process need to be looking at the same directory structure for the ClojureMCP tools to work.
+
 ## **1\. Project Prerequisite: deps.edn**
 
 For any Clojure project you wish to use this setup with, ensure its deps.edn file contains the necessary nREPL dependencies and a server startup alias.
