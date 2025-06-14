@@ -2,5 +2,6 @@
 - [Claude Code](https://github.com/bhauman/clojure-mcp/wiki/Claude-Code)
 - [Emacs](https://github.com/bhauman/clojure-mcp/wiki/Emacs)
 - [openwebui](https://github.com/bhauman/clojure-mcp/wiki/openwebui)
+- [Open Code CLI](https://github.com/bhauman/clojure-mcp/wiki/OpenCode)
 - [Cherry Studio](https://github.com/bhauman/clojure-mcp/wiki/Cherry-Studio)
 - [ZED](https://github.com/bhauman/clojure-mcp/wiki/ZED)
