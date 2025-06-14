@@ -3,3 +3,4 @@
 - [Emacs](https://github.com/bhauman/clojure-mcp/wiki/Emacs)
 - [openwebui](https://github.com/bhauman/clojure-mcp/wiki/openwebui)
 - [Cherry Studio](https://github.com/bhauman/clojure-mcp/wiki/Cherry-Studio)
+- [ZED](https://github.com/bhauman/clojure-mcp/wiki/ZED)
