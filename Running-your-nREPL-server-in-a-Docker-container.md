@@ -82,6 +82,8 @@ docker run --rm -it -p 7888:7888 -v "$PWD:$PWD" -w "$PWD" clojuremcp-repl
 
 Your nREPL server is now running. From your host machine, you can connect **ClojureMCP** to the nREPL at `localhost:7888`.
 
+> TIP: to exclude sensitive files from the sandboxed environment, put them in a folder outside of the volume, and symlink them (e.g. `ln -s ~/.private/local.edn /dev/resources/local.edn`). Symlinks work locally, but are not included in the sandbox.
+
 ## **Advanced: Mounting Additional Directories**
 
 You can easily make other host directories available inside your container by adding more -v (or --volume) flags to the docker run command. This is useful for linking projects or caching dependencies.
