@@ -13,7 +13,7 @@ option for you.
 
 ## **The Goal**
 
-The objective is to create a **generic, reusable Docker image** for Clojure development. This guide will help you build a container that can be launched from any Clojure project directory. The container runs a properly configured nREPL server, allowing you to connect from development tools like **ClojureMCP**, VS Code (with Calva), or Emacs (with CIDER) for seamless interactive development.
+The objective is to create a **generic, reusable Docker image** for Clojure development. This guide will help you build a container that can be launched from any Clojure project directory. The container runs a properly configured nREPL server, allowing you to connect from development tools like **ClojureMCP**, VS Code (with Calva), or Emacs (with CIDER) for seamless interactive development. Changes made by ClojureMCP will be visible on the host's file system, while preventing ClojureMCP access to files outside the sandbox.
 
 > It's very important to remember that the ClojureMCP process and the nREPL process need to be looking at the same directory structure for the ClojureMCP tools to work.
 
