@@ -5,3 +5,4 @@
 - [Open Code CLI](https://github.com/bhauman/clojure-mcp/wiki/OpenCode)
 - [Cherry Studio](https://github.com/bhauman/clojure-mcp/wiki/Cherry-Studio)
 - [ZED](https://github.com/bhauman/clojure-mcp/wiki/ZED)
+- [IntelliJ](https://github.com/bhauman/clojure-mcp/wiki/IntelliJ)
