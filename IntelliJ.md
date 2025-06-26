@@ -23,4 +23,4 @@ Run `which clojure` in your terminal to get the path to use.
 
 > Expected JsonPrimitive, but had JsonArray as the serialized body of string at element: $.type JSON input: ["string","number"]
 
-See [issue #42](https://github.com/bhauman/clojure-mcp/issues/42).
+This [issue](https://github.com/bhauman/clojure-mcp/issues/42) has been fixed; update your `clojure-mcp` to the latest version.
