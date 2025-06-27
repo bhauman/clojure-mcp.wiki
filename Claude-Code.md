@@ -67,3 +67,41 @@ Run the `claude` command in your project directory to start Claude Code and run 
 ```
 
 Once you see it's connected, you're ready to use Claude Code with the Clojure MCP server.
+
+### 7. Starting a new conversation
+
+See the [corresponding section](https://github.com/bhauman/clojure-mcp/tree/main#starting-a-new-conversation) in the main README for details. Below are Claude Code specific commands to add resources and prompts from within the chat window.
+
+Add resources via `@`:
+
+- `@PROJECT_SUMMARY.md` or `@clojure-mcp:custom://project-summary`
+- `@Clojure Project Info` or `@clojure-mcp:custom://project-info`
+- `@LLM_CODE_STYLE.md` or `@clojure-mcp:custom://llm-code-style`
+- `@CLAUDE.md` or `@clojure-mcp:custom://claude`
+
+Example:
+
+```
+@PROJECT_SUMMARY.md
+  ⎿  Read PROJECT_SUMMARY.md (210 lines)
+
+⏺ I can see you have a comprehensive Clojure project with MCP (Model Context
+  Protocol) integration. [...rest removed...]
+```
+
+[Add prompts](https://docs.anthropic.com/en/docs/claude-code/mcp#use-mcp-prompts-as-slash-commands) via `/`:
+
+- `/clojure-mcp:clojure_repl_system_prompt` (`clojure_repl_system_prompt` contains instructions on how to code)
+- Additional commands are available. Start typing `/` to see all available commands, including those from MCP servers. Commands provided by clojure-mcp are prefixed with `/clojure-mcp`.
+
+Example:
+
+```
+> /clojure-mcp:clojure_repl_system_prompt
+
+⏺ I'm ready to help you with Clojure development tasks. I have access to REPL
+  evaluation, specialized Clojure editing tools, and can assist with REPL-driven
+  development workflows.
+
+  What would you like to work on?
+```
