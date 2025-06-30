@@ -33,7 +33,9 @@ ClojureMCP is designed so that you only need to sandbox the nREPL process to con
 
 ## Approach 2: Sandboxing Both the nREPL and the MCP Server
 
-The key reason for this approach is to guarantee **path consistency**. For MCP tooling to function correctly, both the MCP server (which accesses and modifies files) and the nREPL process (which executes code) must share an identical view of the project's file paths.
+The key reason for this approach is to guarantee **path consistency**. Especially if you already have an established container it may be easier to bring clojure-mcp into the container:
+
+For MCP tooling to function correctly, both the MCP server (which accesses and modifies files) and the nREPL process (which executes code) must share an identical view of the project's file paths. In the first approach this is done using `-v "$PWD:$PWD"`, as you will see later on.
 
 When the MCP server runs on the host and the nREPL runs in a container, it can be difficult to ensure their views of the filesystem are the same. A file path on your host machine (e.g., `/Users/dev/my-project/src/core.clj`) might be different inside the container (e.g., `/app/src/core.clj`). This discrepancy can break the tools.
 
@@ -170,7 +172,7 @@ devenv
 └── start.sh
 ```
 
-You should mount both your project and the `mcp-clojure` directory (as `<project-root>/devenv/mcp/clj-mcp/`) to your container, as well as have a bash script ready starting up both the nREPL server and the Clojure-MCP server.
+You should mount both your project and the `mcp-clojure` directory (as `<project-root>/devenv/mcp/clj-mcp/`) to your container. This mcp-clojure deps.edn is unchanged.
 
 The first script, `devenv/start.sh`, will run *inside* the container. Its job is to start both the nREPL and the Clojure-MCP server processes.
 
