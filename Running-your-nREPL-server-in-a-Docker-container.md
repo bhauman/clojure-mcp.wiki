@@ -337,4 +337,4 @@ You can combine these flags to mount as many directories as you need for your wo
 
 # Sandbox achieved\!
 
-Now you have a single container that you can reuse to run a sandboxed nREPL in many clojure projects. You can create a little `sandbox.sh` bash script in the root directory of your projects to help you mirror the needed folders. You will need to consult the Chat model of your choice to help you set up more complicated containers.  
+Now you have a single container that you can reuse to run a sandboxed nREPL in many clojure projects. You can create a little `sandbox.sh` bash script in the root directory of your projects to help you mirror the needed folders. You will need to consult the Chat model of your choice to help you set up more complicated containers.
