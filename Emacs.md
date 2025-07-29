@@ -4,8 +4,26 @@ The prerequisite is to follow the [Setting up the project](https://github.com/bh
 
 Afterwards, you can continue configuring the other two moving parts on the emacs side:
 
+* [eca-emacs](https://github.com/editor-code-assistant/eca-emacs): [ECA](https://eca.dev/) integration for Emacs.
 * [mcp.el](https://github.com/lizqwerscott/mcp.el): Emacs client for interfacing with MCP, supporting connections to MCP servers.
 * [gptel](https://github.com/karthink/gptel): A simple LLM client for Emacs
+
+# ECA
+
+ECA offers a good chat UX, follow the [quickstart](https://github.com/editor-code-assistant/eca-emacs?tab=readme-ov-file#installation) and it configure clojureMCP as:
+`~/.config/eca/config.json`
+```javascript
+{
+    "mcpServers": {
+        "clojure-mcp": {
+            "command": "clojure",
+            "args": ["-X:mcp", ":port", "7888"]
+        }
+    }
+}
+```
+
+You should not face any issues with eca native tooling and clojureMCP, but if you need to disable any tool you can with the setting: `"disabledTools": ["eca_shell_command", ...],`
 
 # MCP server setup
 
