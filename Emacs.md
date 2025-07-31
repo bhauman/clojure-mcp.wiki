@@ -19,11 +19,10 @@ ECA offers a good chat UX, follow the [quickstart](https://github.com/editor-cod
             "command": "clojure",
             "args": ["-X:mcp", ":port", "7888"]
         }
-    }
+    },
+    "disabledTools": ["eca_shell_command", "eca_read_file"]
 }
 ```
-
-You should not face any issues with eca native tooling and clojureMCP, but if you need to disable any tool you can with the setting: `"disabledTools": ["eca_shell_command", ...],`
 
 # MCP server setup
 
