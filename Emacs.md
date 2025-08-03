@@ -20,7 +20,7 @@ ECA offers a good chat UX, follow the [quickstart](https://github.com/editor-cod
             "args": ["-X:mcp", ":port", "7888"]
         }
     },
-    "disabledTools": ["eca_shell_command", "eca_read_file"]
+    "disabledTools": ["eca_shell_command", "eca_read_file", "eca_replace_in_file", "eca_grep", "eca_write_file", "eca_move_file", "eca_search_files"]
 }
 ```
 
