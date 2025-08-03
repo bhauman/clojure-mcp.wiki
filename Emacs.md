@@ -4,9 +4,35 @@ The prerequisite is to follow the [Setting up the project](https://github.com/bh
 
 Afterwards, you can continue configuring the other two moving parts on the emacs side:
 
-* [eca-emacs](https://github.com/editor-code-assistant/eca-emacs): [ECA](https://eca.dev/) integration for Emacs.
-* [mcp.el](https://github.com/lizqwerscott/mcp.el): Emacs client for interfacing with MCP, supporting connections to MCP servers.
 * [gptel](https://github.com/karthink/gptel): A simple LLM client for Emacs
+* [mcp.el](https://github.com/lizqwerscott/mcp.el): Emacs client for interfacing with MCP, supporting connections to MCP servers.
+* [eca-emacs](https://github.com/editor-code-assistant/eca-emacs): [ECA](https://eca.dev/) integration for Emacs.
+
+# Gptel 
+
+The `mcp.el` integration was added very recently and needs you to explicitly eval:
+
+```elisp
+(require 'gptel-integrations)
+```
+
+[Gptel's own documentation](https://github.com/karthink/gptel/?tab=readme-ov-file#model-context-protocol-mcp-integration) perfectly describes how to add tools to your next request so we will delegate to it.
+
+Note that `gptel` can not only add but also start the MCP server for the tools you add via `M+`. 
+
+If everything went well you must see:
+
+tools listed in `M-x gptel-tools` | a number in `M-x gptel-menu`
+:--------------------------------:|:-----------------------------:
+![gptel-tools-list](https://github.com/user-attachments/assets/809acaec-46d1-445d-84ae-4cd63af6aa16) | ![gptel-selected-tools](https://github.com/user-attachments/assets/1e889a5c-6bf8-40df-bdbd-cc1db1f0b50a)
+
+
+# FAQ
+
+* Why does the LLM responds with "uses clojure_edit_replace_definition to rename ..."?
+
+  This can usually mean tools are not enabled/added in `gptel` - no matter their `mcb-hub` status.
+
 
 # ECA
 
@@ -42,28 +68,4 @@ After eval-ing the form you should be able to `M-x mcp-hub` and start/stop `clj-
 > [!TIP]
 > mcp.el creates a `*clj-prj events*` buffer that can help debugging issues.
 
-# Gptel 
-
-The `mcp.el` integration was added very recently and needs you to explicitly eval:
-
-```elisp
-(require 'gptel-integrations)
-```
-
-[Gptel's own documentation](https://github.com/karthink/gptel/?tab=readme-ov-file#model-context-protocol-mcp-integration) perfectly describes how to add tools to your next request so we will delegate to it.
-
-Note that `gptel` can not only add but also start the MCP server for the tools you add via `M+`. 
-
-If everything went well you must see:
-
-tools listed in `M-x gptel-tools` | a number in `M-x gptel-menu`
-:--------------------------------:|:-----------------------------:
-![gptel-tools-list](https://github.com/user-attachments/assets/809acaec-46d1-445d-84ae-4cd63af6aa16) | ![gptel-selected-tools](https://github.com/user-attachments/assets/1e889a5c-6bf8-40df-bdbd-cc1db1f0b50a)
-
-
-# FAQ
-
-* Why does the LLM responds with "uses clojure_edit_replace_definition to rename ..."?
-
-  This can usually mean tools are not enabled/added in `gptel` - no matter their `mcb-hub` status.
 
