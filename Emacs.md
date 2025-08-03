@@ -4,9 +4,31 @@ The prerequisite is to follow the [Setting up the project](https://github.com/bh
 
 Afterwards, you can continue configuring the other two moving parts on the emacs side:
 
-* [gptel](https://github.com/karthink/gptel): A simple LLM client for Emacs
 * [mcp.el](https://github.com/lizqwerscott/mcp.el): Emacs client for interfacing with MCP, supporting connections to MCP servers.
+* [gptel](https://github.com/karthink/gptel): A simple LLM client for Emacs
 * [eca-emacs](https://github.com/editor-code-assistant/eca-emacs): [ECA](https://eca.dev/) integration for Emacs.
+
+
+# MCP server setup
+
+First you will need to configure the launch of the ClojureMCP server.
+
+```elisp
+(setq mcp-hub-servers
+      '(("clj-prj" . (:command "/bin/sh"
+                      :args ("-c"
+                             (concat "cd /path/to/your/clojure/project && "
+                                     "PATH=/your/bin-or-nix/path:$PATH && "
+                                     "clojure -X:mcp :port 7888"))))))
+```
+
+With the above configuration, the mcp server will connect to a running REPL server on the port 7888 - don't forget to start it first.
+
+After eval-ing the form you should be able to `M-x mcp-hub` and start/stop `clj-prj`.
+
+> [!TIP]
+> mcp.el creates a `*clj-prj events*` buffer that can help debugging issues.
+
 
 # Gptel 
 
@@ -27,7 +49,7 @@ tools listed in `M-x gptel-tools` | a number in `M-x gptel-menu`
 ![gptel-tools-list](https://github.com/user-attachments/assets/809acaec-46d1-445d-84ae-4cd63af6aa16) | ![gptel-selected-tools](https://github.com/user-attachments/assets/1e889a5c-6bf8-40df-bdbd-cc1db1f0b50a)
 
 
-# FAQ
+### FAQ
 
 * Why does the LLM responds with "uses clojure_edit_replace_definition to rename ..."?
 
@@ -50,22 +72,7 @@ ECA offers a good chat UX, follow the [quickstart](https://github.com/editor-cod
 }
 ```
 
-# MCP server setup
 
-```elisp
-(setq mcp-hub-servers
-      '(("clj-prj" . (:command "/bin/sh"
-                      :args ("-c"
-                             (concat "cd /path/to/your/clojure/project && "
-                                     "PATH=/your/bin-or-nix/path:$PATH && "
-                                     "clojure -X:mcp :port 7888"))))))
-```
 
-With the above configuration, the mcp server will connect to a running REPL server on the port 7888 - don't forget to start it first.
-
-After eval-ing the form you should be able to `M-x mcp-hub` and start/stop `clj-prj`.
-
-> [!TIP]
-> mcp.el creates a `*clj-prj events*` buffer that can help debugging issues.
 
 
