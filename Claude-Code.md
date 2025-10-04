@@ -56,7 +56,7 @@ Disabling tools is possible using a project config:
 
 ### 5. Start the nREPL for Your Project
 
-Make sure your project's nREPL server is running before moving to the next step. You should have an nREPL configuration set up after [step 2 in the README](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#step-2-configure-your-target-project).
+Make sure your project's nREPL server is running before moving to the next step. You should have an nREPL configuration set up after [step 2 in the README](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#step-1-configure-your-target-projects-nrepl-connection).
 
 ### 6. Start Claude Code
 
