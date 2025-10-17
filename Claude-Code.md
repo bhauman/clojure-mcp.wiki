@@ -24,31 +24,25 @@ claude mcp add clojure-mcp -- /bin/sh -c 'PORT=$(cat .nrepl-port); cd /path/to/c
 
 ### 4. Configure Claude Code
 
-It's recommended to disable Claude Code's built-in tools when using the Clojure MCP server.
+It's recommended to disable some of Claude Code's built-in tools along with some of ClojureMCP's tools so that you get an optimal set of tools for working with Clojure.
 
-For shell commands, the clojure-mcp `bash` tool is better for sandboxed nREPL environments. The `Scratchpad` and `Todo` tools can complement or replace each other depending on the desired workflow. `NotebookEdit` and `NotebookRead` are usually not needed. The `Task` tool utilizes the Anthropic API, making it useful in certain scenarios.
- 
 Disabling tools is possible using a project config:
 
 **`/your/project/dir/.claude/settings.json` (project configuration)**
 ```json
 {
   "permissions": {
-    "allow": [],
     "deny": [
-      "Bash",
-      "Edit",
-      "Glob",
-      "Grep",
-      "LS",
-      "MultiEdit",
-      "NotebookEdit",
-      "NotebookRead",
+      "Write",
       "Read",
       "Task",
-      "TodoRead",
-      "TodoWrite",
-      "Write"
+      "Edit",
+      "mcp__clojure-mcp__LS",
+      "mcp__clojure-mcp__grep",
+      "mcp__clojure-mcp__glob_files",
+      "mcp__clojure-mcp__bash",
+      "mcp__clojure-mcp__think",
+      "mcp__clojure-mcp__scratch_pad"
     ]
   }
 }
