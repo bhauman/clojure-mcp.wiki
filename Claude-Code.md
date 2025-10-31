@@ -117,13 +117,7 @@ Create a `~/.claude/commands/initclj.md`
 ---
 description: Initialize Clojure project context
 ---
-
-Read the PROJECT_SUMMARY.md file:
-
 @PROJECT_SUMMARY.md
-
-Read the clojure-mcp project info by readMcpResource:
-
 @clojure-mcp:custom://project-info
 ```
 
