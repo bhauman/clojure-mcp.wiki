@@ -6,17 +6,19 @@ See [the README](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#using
 
 ## Setup
 
-### 1. Set Up a Home for the Clojure MCP Server
+### 1. Configure Your Target Project nREPL server
 
-[See the README for instructions](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#step-1-setup-a-home-for-the-clojure-mcp-server).
+[See the README for instructions](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#step-1-configure-your-target-projects-nrepl-connection)
 
-### 2. Configure Your Target Project
+### 2. Install Clojure MCP Server
 
-[See the README for instructions](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#step-2-configure-your-target-project).
+[See the README for instructions](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#step-2-install-the-clojure-mcp-server)
 
 ### 3. Add the MCP Server to Claude Code
 
 The following command registers the Clojure MCP server with `claude` so it will connect to the nREPL.
+
+This command needs to be executed in the project directory of the Clojure project you want to work with.
 
 This assumes you have setup clojure-mcp in your ~/.clojure/deps.edn file
 
