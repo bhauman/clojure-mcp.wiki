@@ -18,9 +18,14 @@ See [the README](https://github.com/bhauman/clojure-mcp?tab=readme-ov-file#using
 
 The following command registers the Clojure MCP server with `claude` so it will connect to the nREPL (for the current project only). Change `/path/to/clojure-mcp` to the directory where you cloned `clojure-mcp` in the previous step. 
 
+This assumes you have setup clojure-mcp in your ~/.clojure/deps.edn file
+
 ```shell
-claude mcp add clojure-mcp -- /bin/sh -c 'PORT=$(cat .nrepl-port); cd /path/to/clojure-mcp && clojure -X:mcp :port $PORT'
+claude mcp add --transport stdio clojure-mcp -- clojure -X:mcp :port 7888
 ```
+
+You can use whatever port you have setup for your nREPL server.
+
 
 ### 4. Configure Claude Code
 
