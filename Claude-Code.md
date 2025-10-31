@@ -102,3 +102,22 @@ Example:
 
   What would you like to work on?
 ```
+
+### 8. Add a /initclj slash command to improve initialization
+
+Create a `~/.claude/commands/initclj.md`
+```
+---
+description: Initialize Clojure project context
+---
+
+Read the PROJECT_SUMMARY.md file:
+
+@PROJECT_SUMMARY.md
+
+Read the clojure-mcp project info by readMcpResource:
+
+@clojure-mcp:custom://project-info
+```
+
+You can then restart claude and type `/initclj` and get a quick context setup.
